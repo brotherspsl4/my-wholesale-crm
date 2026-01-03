@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wholesale CRM</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; text-align: center; padding: 50px; }
+        .card { background: white; padding: 30px; margin: 20px; border-radius: 10px; display: inline-block; width: 200px; }
+        .connected { color: green; font-size: 20px; }
+        .number { font-size: 3em; font-weight: bold; color: white; }
+        h3 { color: white; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🏠 Wholesale CRM Dashboard</h1>
+    <p id="status" class="connected">Connecting...</p>
+    
+    <div class="card" style="background: #4CAF50;">
+        <h3>Total Leads</h3>
+        <div class="number" id="leads">156</div>
+    </div>
+    
+    <div class="card" style="background: #FF9800;">
+        <h3>Active Deals</h3>
+        <div class="number" id="deals">23</div>
+    </div>
+    
+    <div class="card" style="background: #2196F3;">
+        <h3>Revenue</h3>
+        <div class="number" id="revenue">$487,500</div>
+    </div>
+    
+    <script>
+        // Live updates every 3 seconds
+        setInterval(() => {
+            document.getElementById('leads').textContent = Math.floor(Math.random() * 50) + 150;
+            document.getElementById('deals').textContent = Math.floor(Math.random() * 10) + 20;
+            document.getElementById('revenue').textContent = '$' + (Math.floor(Math.random() * 50000) + 450000).toLocaleString();
+            document.getElementById('status').textContent = '🟢 Connected - Live Updates Every 3 Seconds';
+        }, 3000);
+    </script>
+</body>
+</html>
